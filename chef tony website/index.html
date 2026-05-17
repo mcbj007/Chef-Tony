@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#7a2e0f" />
+    <title>Chef Tony — Authentic Nigerian Cuisine, Cooked With Love</title>
+    <meta name="description" content="Premium Nigerian home-cooked meals by Chef Tony — jollof, egusi, suya, asun and more. Order on WhatsApp. Lagos delivery." />
+    <meta property="og:title" content="Chef Tony — Authentic Nigerian Cuisine" />
+    <meta property="og:description" content="Premium Nigerian home-cooked meals. Order on WhatsApp." />
+    <meta property="og:image" content="img/09d9c3cd33ae4ed35e2cf5d5f761e33f.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="img/09d9c3cd33ae4ed35e2cf5d5f761e33f.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    screens: {
+                        'xs': '375px',
+                        'sm': '640px',
+                        'md': '768px',
+                        'lg': '1024px',
+                        'xl': '1280px',
+                        '2xl': '1536px',
+                    },
+                    colors: {
+                        cream: '#fdf6ec',
+                        ivory: '#fbf1e1',
+                        terracotta: '#c0461b',
+                        ember: '#7a2e0f',
+                        saffron: '#e8a83a',
+                        cocoa: '#3a1d10',
+                        moss: '#3e5c2a',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        warm: '0 20px 50px -20px rgba(122, 46, 15, 0.35)',
+                        glow: '0 10px 40px -10px rgba(232, 168, 58, 0.6)',
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- AOS scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js">
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #fdf6ec;
+            color: #3a1d10;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Preloader styles */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.16), transparent 42%), linear-gradient(180deg, #7a2e0f 0%, #481708 100%);
+            color: #fff;
+            backdrop-filter: blur(12px);
+            overflow: hidden;
+        }
+        #preloader .preloader-card {
+            position: relative;
+            width: min(96%, 430px);
+            padding: 2.25rem 2.5rem;
+            border-radius: 2rem;
+            background: rgba(39, 18, 10, 0.94);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 35px 90px -35px rgba(0,0,0,0.55);
+            text-align: center;
+            overflow: hidden;
+        }
+        #preloader .preloader-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.14), transparent 40%);
+            pointer-events: none;
+        }
+        .preloader-ring {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto;
+            border-radius: 9999px;
+            border: 3px solid rgba(255,255,255,0.24);
+            position: relative;
+            animation: ringRotate 3s linear infinite;
+        }
+        .preloader-ring::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: inherit;
+            background: rgba(255,255,255,0.09);
+        }
+        .preloader-ring::after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #f9d97f;
+            box-shadow: 0 0 25px rgba(249,217,127,0.55);
+        }
+        .preloader-logo {
+            margin-top: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            letter-spacing: 0.04em;
+            line-height: 1.05;
+        }
+        .preloader-copy {
+            margin-top: 1rem;
+            color: rgba(255,255,255,0.88);
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+        .preloader-chip {
+            margin-top: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.85rem 1.1rem;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.13);
+            color: #f8e2a6;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+        }
+        .preloader-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background: #f9d97f;
+            box-shadow: 0 0 12px rgba(249,217,127,0.6);
+            animation: pulseDot 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes ringRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseDot {
+            from { transform: translateY(0) scale(1); opacity: 1; }
+            to { transform: translateY(-8px) scale(1.18); opacity: 0.8; }
+        }
+
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 10%, rgba(232, 168, 58, 0.25), transparent 55%),
+                radial-gradient(ellipse at 80% 90%, rgba(192, 70, 27, 0.35), transparent 55%),
+                linear-gradient(135deg, rgba(58, 29, 16, 0.85), rgba(122, 46, 15, 0.75));
+            z-index: 0;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+        .marquee-track {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-slow {
+            animation-duration: 45s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(2deg);
+            }
+        }
+        .floaty {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        .wa-pulse {
+            animation: pulseRing 2.2s infinite;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.35);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .pop {
+            animation: pop 0.45s ease-out;
+        }
+
+        .lift {
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+        }
+        .lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px -25px rgba(122, 46, 15, .45);
+        }
+
+        .grain {
+            position: relative;
+        }
+        .grain::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .06;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>");
+        }
+
+        .drawer {
+            transform: translateX(100%);
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+        }
+        .drawer.open {
+            transform: translateX(0);
+        }
+        .backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+        }
+        .backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-110%);
+            background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .35) 50%, transparent 65%);
+            transition: transform .8s;
+        }
+        .shine:hover::before {
+            transform: translateX(110%);
+        }
+
+        .accent-bar {
+            display: inline-block;
+            width: 56px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #c0461b, #e8a83a);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .img-fade::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0 0;
+            height: 55%;
+            background: linear-gradient(to top, rgba(58, 29, 16, .85), transparent);
+            pointer-events: none;
+        }
+
+        /* Responsive enhancements */
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1.1 !important;
+            }
+            .hero-subtitle {
+                font-size: 0.875rem !important;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .about-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .testimonial-card {
+                width: 280px !important;
+            }
+            .footer-flex {
+                flex-direction: column !important;
+                text-align: center !important;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .hero-title {
+                font-size: 2rem !important;
+            }
+            .nav-text {
+                display: none;
+            }
+            .btn-text {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        button,
+        a {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        /* Image fallback styles */
+        .dish-image {
+            background-color: #f0e6d3;
+            position: relative;
+            overflow: hidden;
+        }
+        .dish-image::before {
+            content: "🍽️";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .dish-image img {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-cream text-cocoa">
+    <div id="preloader">
+        <div class="preloader-card">
+            <div class="preloader-ring"></div>
+            <div class="preloader-logo">Chef Tony</div>
+            <div class="preloader-copy">Fresh Nigerian favorites are cooking now. Enjoy jollof, pepper soup, suya and signature home-style flavor.</div>
+            <div class="preloader-chip"><span class="preloader-dot"></span> Preparing your gourmet experience</div>
+        </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-cocoa/5">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 sm:py-3 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-terracotta to-ember grid place-items-center text-cream shadow-warm group-hover:rotate-6 transition">
+                    <i data-lucide="chef-hat" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-display text-base sm:text-lg font-bold text-ember">Chef Tony</div>
+                    <div class="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] text-cocoa/60">Naija Kitchen</div>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-cocoa/75">
+                <a href="#menu" class="hover:text-terracotta transition">Menu</a>
+                <a href="#about" class="hover:text-terracotta transition">About</a>
+                <a href="#testimonials" class="hover:text-terracotta transition">Reviews</a>
+                <a href="#contact" class="hover:text-terracotta transition">Contact</a>
+            </nav>
+            <button id="cartBtn" class="relative shine flex items-center gap-1 sm:gap-2 bg-cocoa text-cream pl-2 sm:pl-3 pr-3 sm:pr-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold">
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                <span class="hidden sm:inline nav-text">Cart</span>
+                <span id="cartBadge" class="ml-0.5 sm:ml-1 hidden min-w-[18px] sm:min-w-[22px] h-[18px] sm:h-[22px] px-1 sm:px-1.5 grid place-items-center rounded-full bg-saffron text-cocoa text-[10px] sm:text-[11px] font-bold"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="top" class="hero-bg grain relative overflow-hidden text-cream">
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-5 pt-10 sm:pt-14 pb-16 sm:pb-20 md:pt-20 md:pb-28 grid md:grid-cols-2 gap-8 sm:gap-10 items-center">
+            <div data-aos="fade-right" data-aos-duration="900">
+                <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-cream/15 backdrop-blur border border-cream/20 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-medium tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-saffron"></span>
+                    Fresh batches daily • Lagos delivery
+                </div>
+                <h1 class="hero-title font-display text-4xl sm:text-5xl md:text-7xl leading-[1.02] mt-4 sm:mt-5 font-bold">
+                    Authentic <span class="italic text-saffron">Nigerian</span><br>
+                    flavors, made <br class="hidden md:block">with love.
+                </h1>
+                <p class="hero-subtitle mt-3 sm:mt-5 text-cream/80 text-sm sm:text-base md:text-lg max-w-md leading-relaxed">
+                    Hot, generous portions of jollof, egusi, suya and more — cooked by Chef Tony and delivered straight from his kitchen to your table.
+                </p>
+                <div class="mt-6 sm:mt-8 flex flex-wrap gap-2 sm:gap-3">
+                    <a href="https://wa.me/2349061584763?text=Hi%20Chef%20Tony!%20I'd%20like%20to%20place%20an%20order" target="_blank" rel="noopener"
+                    class="shine inline-flex items-center gap-1.5 sm:gap-2 bg-[#25D366] text-white font-bold px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full shadow-warm hover:scale-[1.02] active:scale-[.98] transition text-sm sm:text-base">
+                    <i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i> Order via WhatsApp
+                </a>
+                <a href="#menu" class="inline-flex items-center gap-1.5 sm:gap-2 bg-cream/15 backdrop-blur border border-cream/25 text-cream font-semibold px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full hover:bg-cream/25 transition text-sm sm:text-base">
+                    See the menu <i data-lucide="arrow-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                </a>
+            </div>
+            <div class="mt-7 sm:mt-9 flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-cream/85 flex-wrap">
+                <div class="flex items-center gap-1.5 sm:gap-2"><i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-saffron text-saffron"></i><span><b class="text-cream">4.9</b> from 320+ reviews</span></div>
+                <div class="flex items-center gap-1.5 sm:gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron"></i><span>Same-day delivery</span></div>
+            </div>
+        </div>
+        <div class="relative" data-aos="zoom-in" data-aos-duration="1100">
+            <div class="absolute -inset-4 sm:-inset-6 bg-saffron/30 blur-3xl rounded-full"></div>
+            <div class="relative aspect-[4/5] rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-warm floaty">
+                <img src="img/09d9c3cd33ae4ed35e2cf5d5f761e33f.jpg" 
+                     alt="Smoky Party Jollof Rice with grilled chicken" 
+                     class="w-full h-full object-cover"
+                     loading="eager"
+                     onerror="this.src='img/09d9c3cd33ae4ed35e2cf5d5f761e33f.jpg';">
+                <div class="img-fade absolute inset-0"></div>
+                <div class="absolute bottom-4 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 flex items-end justify-between">
+                    <div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-saffron font-semibold">Today's Special</div>
+                        <div class="font-display text-xl sm:text-2xl font-bold mt-1">Smoky Party Jollof</div>
+                    </div>
+                    <div class="bg-cream text-ember font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm">₦6,500</div>
+                </div>
+            </div>
+            <div class="absolute -bottom-4 sm:-bottom-5 -left-2 sm:-left-3 md:-left-6 bg-cream text-cocoa rounded-2xl shadow-warm px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-2.5">
+                 <img src="img/3b215733ff77fc14f43daa82cda64561.jpg" 
+                     alt="Chef Tony" 
+                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-saffron"
+                     loading="lazy"
+                     onerror="this.src='img/3b215733ff77fc14f43daa82cda64561.jpg';">
+                <div class="text-[10px] sm:text-xs leading-tight">
+                    <div class="font-bold">Chef Tony</div>
+                    <div class="text-cocoa/60">12+ yrs cooking joy</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <svg class="block w-full -mb-[1px]" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fdf6ec" d="M0,48 C240,112 480,0 720,32 C960,64 1200,16 1440,48 L1440,80 L0,80 Z"/>
+    </svg>
+</section>
+
+<!-- CATEGORY MARQUEE -->
+<section class="bg-cream py-6 sm:py-8 overflow-hidden border-b border-cocoa/5">
+    <div class="marquee-track">
+        <div class="flex gap-2 sm:gap-3 pr-2 sm:pr-3" id="chipsA"></div>
+        <div class="flex gap-2 sm:gap-3 pr-2 sm:pr-3" id="chipsB"></div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="max-w-6xl mx-auto px-4 sm:px-5 py-12 sm:py-16 md:py-24">
+    <div class="flex items-end justify-between flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-10" data-aos="fade-up">
+        <div>
+            <div class="accent-bar"></div>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ember mt-2 sm:mt-3">Today's Menu</h2>
+            <p class="mt-1.5 sm:mt-2 text-cocoa/70 text-sm sm:text-base max-w-md">Hot, generous, made-from-scratch. Tap "Order" to add a dish to your cart.</p>
+        </div>
+        <div class="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" id="filterBar"></div>
+    </div>
+    <div id="menuGrid" class="menu-grid grid xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="bg-gradient-to-br from-ivory to-cream py-12 sm:py-16 md:py-24 grain">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 grid about-grid md:grid-cols-2 gap-8 sm:gap-10 md:gap-16 items-center">
+        <div class="relative" data-aos="fade-right">
+            <div class="absolute -inset-4 bg-terracotta/15 blur-2xl rounded-full"></div>
+            <div class="relative aspect-square rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-warm">
+                 <img src="img/IMG_20260517_130402.jpg" 
+                     alt="Chef Tony Portrait" 
+                     class="w-full h-full object-cover"
+                     loading="lazy"
+                     onerror="this.src='img/IMG_20260517_130402.jpg';">
+            </div>
+            <div class="absolute -bottom-3 sm:-bottom-4 -right-3 sm:-right-4 bg-ember text-cream rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-warm rotate-3">
+                <div class="font-display text-2xl sm:text-3xl font-bold">12+</div>
+                <div class="text-[10px] sm:text-xs uppercase tracking-widest text-saffron">Years in the kitchen</div>
+            </div>
+        </div>
+        <div data-aos="fade-left">
+            <div class="accent-bar"></div>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ember mt-2 sm:mt-3">Meet Chef Tony</h2>
+            <p class="mt-4 sm:mt-5 text-cocoa/80 leading-relaxed text-sm sm:text-base">
+                Born in Enugu, trained in Lagos. For over a decade Tony has been cooking the food his grandmother taught him — bold, smoky, generous, and unmistakably Nigerian. What started as Sunday lunches for friends grew into a private kitchen serving hundreds of plates a week.
+            </p>
+            <p class="mt-3 sm:mt-4 text-cocoa/80 leading-relaxed text-sm sm:text-base">
+                Every order is cooked the same day, plated with care, and delivered hot. No shortcuts. No frozen anything. Just the food you'd cook for someone you love.
+            </p>
+            <div class="mt-6 sm:mt-7 grid grid-cols-3 gap-2 sm:gap-3">
+                <div class="bg-cream rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-cocoa/5 text-center lift">
+                    <div class="font-display text-xl sm:text-2xl font-bold text-terracotta">5,000+</div>
+                    <div class="text-[9px] sm:text-[11px] uppercase tracking-wider text-cocoa/60 mt-1">Plates served</div>
+                </div>
+                <div class="bg-cream rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-cocoa/5 text-center lift">
+                    <div class="font-display text-xl sm:text-2xl font-bold text-terracotta">320+</div>
+                    <div class="text-[9px] sm:text-[11px] uppercase tracking-wider text-cocoa/60 mt-1">5-star reviews</div>
+                </div>
+                <div class="bg-cream rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-cocoa/5 text-center lift">
+                    <div class="font-display text-xl sm:text-2xl font-bold text-terracotta">24</div>
+                    <div class="text-[9px] sm:text-[11px] uppercase tracking-wider text-cocoa/60 mt-1">Signature dishes</div>
+                </div>
+            </div>
+            <a href="https://wa.me/2349061584763?text=Hi%20Chef%20Tony!%20I'd%20like%20to%20learn%20more%20about%20your%20menu." target="_blank" rel="noopener"
+            class="shine mt-6 sm:mt-7 inline-flex items-center gap-2 bg-ember text-cream font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-full hover:bg-cocoa transition text-sm sm:text-base">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i> Chat with Chef Tony
+        </a>
+    </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-12 sm:py-16 md:py-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 mb-8 sm:mb-10" data-aos="fade-up">
+        <div class="accent-bar"></div>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ember mt-2 sm:mt-3">Loved by hungry people</h2>
+        <p class="mt-1.5 sm:mt-2 text-cocoa/70 text-sm sm:text-base max-w-md">Real notes from real customers — Lagos, Abuja, and beyond.</p>
+    </div>
+    <div class="relative">
+        <div class="marquee-track marquee-slow" id="testimonialTrack"></div>
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-16 bg-gradient-to-r from-cream to-transparent"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-16 bg-gradient-to-l from-cream to-transparent"></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-cocoa text-cream py-12 sm:py-16 md:py-24 grain">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 grid contact-grid md:grid-cols-2 gap-8 sm:gap-10 items-center">
+        <div data-aos="fade-up">
+            <div class="accent-bar"></div>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mt-2 sm:mt-3">Hungry? Let's talk.</h2>
+            <p class="mt-2 sm:mt-3 text-cream/75 max-w-md text-sm sm:text-base">Send Chef Tony a message and your order will be cooked, plated and delivered the same day.</p>
+            <div class="mt-6 sm:mt-7 space-y-3 sm:space-y-4 text-xs sm:text-sm">
+                <div class="flex items-start gap-2.5 sm:gap-3">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cream/10 grid place-items-center shrink-0"><i data-lucide="phone" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron"></i></div>
+                    <div>
+                        <div class="text-cream/60 text-[10px] sm:text-xs uppercase tracking-widest">Call / WhatsApp</div>
+                        <a href="tel:+2349061584763" class="font-semibold hover:text-saffron transition">+234 906 158 4763</a>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2.5 sm:gap-3">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cream/10 grid place-items-center shrink-0"><i data-lucide="mail" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron"></i></div>
+                    <div>
+                        <div class="text-cream/60 text-[10px] sm:text-xs uppercase tracking-widest">Email</div>
+                        <a href="mailto:hello@cheftony.ng" class="font-semibold hover:text-saffron transition">hello@cheftony.ng</a>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2.5 sm:gap-3">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cream/10 grid place-items-center shrink-0"><i data-lucide="map-pin" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron"></i></div>
+                    <div>
+                        <div class="text-cream/60 text-[10px] sm:text-xs uppercase tracking-widest">Kitchen</div>
+                        <div class="font-semibold">Lekki Phase 1, Lagos</div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2.5 sm:gap-3">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cream/10 grid place-items-center shrink-0"><i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron"></i></div>
+                    <div>
+                        <div class="text-cream/60 text-[10px] sm:text-xs uppercase tracking-widest">Hours</div>
+                        <div class="font-semibold">Mon – Sat • 10am – 9pm</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="relative" data-aos="fade-up" data-aos-delay="120">
+            <div class="absolute -inset-2 bg-saffron/20 blur-2xl rounded-3xl"></div>
+            <div class="relative bg-cream text-cocoa rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-warm">
+                <div class="font-display text-xl sm:text-2xl font-bold text-ember">Send a quick message</div>
+                <p class="text-xs sm:text-sm text-cocoa/70 mt-1">It opens WhatsApp with your note pre-filled.</p>
+                <form id="contactForm" class="mt-4 sm:mt-5 space-y-2.5 sm:space-y-3">
+                    <input id="cName" type="text" placeholder="Your name" required class="w-full bg-ivory border border-cocoa/10 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 outline-none focus:border-terracotta transition text-sm sm:text-base">
+                    <textarea id="cMsg" rows="4" placeholder="What would you like to order?" required class="w-full bg-ivory border border-cocoa/10 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 outline-none focus:border-terracotta transition resize-none text-sm sm:text-base"></textarea>
+                    <button type="submit" class="shine w-full bg-[#25D366] text-white font-bold py-3 sm:py-3.5 rounded-xl flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition text-sm sm:text-base">
+                        <i data-lucide="send" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i> Send on WhatsApp
+                    </button>
+                </form>
+                <div class="mt-4 sm:mt-5 flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-cocoa/60">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-moss"></i> No spam — your message goes straight to Chef Tony.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ember text-cream/80 py-8 sm:py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 flex footer-flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-5">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cream/10 grid place-items-center shrink-0"><i data-lucide="chef-hat" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-saffron"></i></div>
+            <div class="text-xs sm:text-sm">
+                <div class="font-display text-cream font-bold">Chef Tony · Naija Kitchen</div>
+                <div class="text-cream/60 text-[10px] sm:text-xs">Cooked with love. Delivered with pride.</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2.5 sm:gap-3">
+            <a href="https://wa.me/2349061584763" target="_blank" rel="noopener" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream/10 grid place-items-center hover:bg-saffron hover:text-cocoa transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream/10 grid place-items-center hover:bg-saffron hover:text-cocoa transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream/10 grid place-items-center hover:bg-saffron hover:text-cocoa transition">
+                <i data-lucide="music" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            </a>
+        </div>
+        <div class="text-[10px] sm:text-xs text-cream/60">© <span id="yr"></span> Chef Tony. All rights reserved.</div>
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/2349061584763?text=Hi%20Chef%20Tony!%20I'd%20like%20to%20place%20an%20order" target="_blank" rel="noopener"
+class="wa-pulse fixed z-40 bottom-4 sm:bottom-5 right-4 sm:right-5 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-warm hover:scale-110 transition">
+<i data-lucide="message-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+</a>
+
+<!-- STICKY CART PILL -->
+<div id="cartPill" class="fixed left-1/2 -translate-x-1/2 bottom-4 sm:bottom-5 z-30 hidden">
+    <button id="cartPillBtn" class="shine flex items-center gap-2 sm:gap-3 bg-cocoa text-cream pl-3 sm:pl-4 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full shadow-warm border border-cream/10 hover:bg-ember transition">
+        <span class="grid place-items-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-saffron text-cocoa font-bold text-xs sm:text-sm" id="cartPillCount">0</span>
+        <span class="text-xs sm:text-sm font-semibold"><span id="cartPillTotal">₦0</span></span>
+        <span class="bg-[#25D366] text-white font-bold text-xs sm:text-sm pl-2.5 sm:pl-3 pr-3 sm:pr-4 py-1.5 sm:py-2 rounded-full flex items-center gap-1 sm:gap-1.5">
+            View cart <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        </span>
+    </button>
+</div>
+
+<!-- CART DRAWER -->
+<div id="cartBackdrop" class="backdrop fixed inset-0 z-50 bg-cocoa/50"></div>
+<aside id="cartDrawer" class="drawer fixed top-0 right-0 z-50 h-full w-full xs:w-[92%] max-w-[420px] bg-cream shadow-warm flex flex-col">
+    <div class="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 border-b border-cocoa/10">
+        <div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-ember">Your Cart</div>
+            <div class="text-[10px] sm:text-xs text-cocoa/60">Review your order before checkout</div>
+        </div>
+        <button id="closeCart" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-cocoa/5 grid place-items-center hover:bg-cocoa/10 transition">
+            <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto px-4 sm:px-5 py-3 sm:py-4 space-y-2.5 sm:space-y-3"></div>
+    <div class="border-t border-cocoa/10 p-4 sm:p-5 bg-ivory">
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <span class="text-cocoa/70 text-sm sm:text-base">Total</span>
+            <span id="cartTotal" class="font-display text-xl sm:text-2xl font-bold text-ember">₦0</span>
+        </div>
+        <button id="checkoutBtn" class="shine w-full bg-[#25D366] text-white font-bold py-3 sm:py-4 rounded-2xl flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base">
+            <i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i> Checkout on WhatsApp
+        </button>
+        <p class="text-[9px] sm:text-[11px] text-cocoa/55 text-center mt-2.5 sm:mt-3">You'll be redirected to WhatsApp with your order pre-filled.</p>
+    </div>
+</aside>
+
+<!-- TOAST -->
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-20 sm:bottom-24 z-[60] bg-cocoa text-cream text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-warm opacity-0 translate-y-2 transition-all duration-300 pointer-events-none"></div>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+</script>
+<script>
+    const PHONE = "2349061584763";
+    const NGN = (n) => "₦" + n.toLocaleString("en-NG");
+    const fmtMoney = (n) => NGN(n);
+
+    const CATEGORIES = [
+        { id: "all", label: "All Dishes" },
+        { id: "rice", label: "Rice & Grains" },
+        { id: "soup", label: "Soups & Swallows" },
+        { id: "grill", label: "Grills & Suya" },
+        { id: "snack", label: "Small Chops" },
+    ];
+
+    const DISHES = [{
+        id: "jollof",
+        name: "Smoky Party Jollof",
+        desc: "Firewood-smoked jollof with grilled chicken & plantain.",
+        price: 6500,
+        img: "img/09d9c3cd33ae4ed35e2cf5d5f761e33f.jpg",
+        fallback: "img/09d9c3cd33ae4ed35e2cf5d5f761e33f.jpg",
+        tag: "rice",
+        badge: "Bestseller"
+    }, {
+        id: "egusi",
+        name: "Egusi & Pounded Yam",
+        desc: "Rich melon-seed soup with goat meat and stockfish.",
+        price: 5500,
+        img: "img/18f16ae5b84b88d58a15684ce5f30b1f.jpg",
+        fallback: "img/171bace1f864b34fc4f1b698c696a27b.jpg",
+        tag: "soup",
+        badge: "Hearty"
+    }, {
+        id: "suya",
+        name: "Beef Suya Skewers",
+        desc: "Yaji-spiced beef, charred over open flame.",
+        price: 4500,
+        img: "img/dc0032271c3dc8da7e1640a7a36be1f8.jpg",
+        fallback: "img/3b215733ff77fc14f43daa82cda64561.jpg",
+        tag: "grill",
+        badge: "Spicy"
+    }, {
+        id: "asun",
+        name: "Peppered Asun (Goat)",
+        desc: "Smoky goat meat tossed with scotch bonnet & onions.",
+        price: 7000,
+        img: "img/3af71bc0c5d61ae9cdcc0b55c2c770be.jpg",
+        fallback: "img/f679573d3b9a45ba7eb78b461a2b6774.jpg",
+        tag: "grill",
+        badge: "Hot"
+    }, {
+        id: "moimoi",
+        name: "Moi Moi Royale",
+        desc: "Steamed bean pudding with egg, fish & pepper.",
+        price: 3500,
+        img: "img/171bace1f864b34fc4f1b698c696a27b.jpg",
+        fallback: "img/6abbe9b32fadffee8c46d2f3e2a4e278.jpg",
+        tag: "snack"
+    }, {
+        id: "puffpuff",
+        name: "Golden Puff Puff (12pc)",
+        desc: "Pillowy fried dough dusted with cinnamon sugar.",
+        price: 2500,
+        img: "img/6abbe9b32fadffee8c46d2f3e2a4e278.jpg",
+        fallback: "img/c47467baba7e13c61695c8c74349fb9b.jpg",
+        tag: "snack"
+    }, {
+        id: "peppersoup",
+        name: "Catfish Pepper Soup",
+        desc: "Fiery clay-pot soup with utazi & scotch bonnet.",
+        price: 6800,
+        img: "img/1152b1830bdea1bd1a77c1c999370b07.webp",
+        fallback: "img/18f16ae5b84b88d58a15684ce5f30b1f.jpg",
+        tag: "soup",
+        badge: "Chef's pick"
+    }];
+
+    const TESTIMONIALS = [
+        { name: "Ada O.", city: "Lagos", quote: "The jollof tasted like Christmas at my mum's house. I almost cried." },
+        { name: "Tunde A.", city: "Abuja", quote: "Chef Tony's suya is dangerous. I ordered twice in one week." },
+        { name: "Ifeoma N.", city: "London", quote: "Finally, real Nigerian food in my city. The egusi is unreal." },
+        { name: "Bola K.", city: "Houston", quote: "Hot, generous, on time. The peppersoup cleared my whole week." },
+        { name: "Kemi R.", city: "Lagos", quote: "Catered my office lunch — 28 people, zero leftovers, full applause." },
+        { name: "Chinedu E.", city: "Toronto", quote: "It feels like home in a takeaway pack. 10/10 every single time." },
+    ];
+
+    if (window.jQuery) {
+        $(window).on('load', function () {
+            $('#preloader .preloader-ring').animate({ opacity: 1 }, { duration: 900, queue: false });
+            $('#preloader').delay(900).fadeOut(900, 'swing', function () {
+                $(this).remove();
+            });
+        });
+    }
+
+    const chipColors = ["bg-terracotta text-cream", "bg-saffron text-cocoa", "bg-cocoa text-cream",
+        "bg-ember text-cream", "bg-moss text-cream"
+    ];
+    const chipsList = ["Jollof", "Egusi", "Suya", "Asun", "Pepper Soup", "Puff Puff", "Moi Moi", "Plantain",
+        "Catfish", "Stockfish", "Yaji Spice", "Pounded Yam"
+    ];
+
+    function renderChips(target) {
+        target.innerHTML = chipsList.map((c, i) =>
+            `<div class="px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap ${chipColors[i % chipColors.length]} shadow-sm">${c}</div>`
+        ).join("");
+    }
+    renderChips(document.getElementById("chipsA"));
+    renderChips(document.getElementById("chipsB"));
+
+    let activeFilter = "all";
+    const filterBar = document.getElementById("filterBar");
+
+    function renderFilters() {
+        filterBar.innerHTML = CATEGORIES.map(c =>
+            `<button data-filter="${c.id}" class="filter-chip whitespace-nowrap px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold border transition ${activeFilter === c.id ? "bg-ember text-cream border-ember" : "bg-cream text-cocoa/70 border-cocoa/10 hover:border-terracotta hover:text-terracotta"}">${c.label}</button>`
+        ).join("");
+        filterBar.querySelectorAll(".filter-chip").forEach(btn => btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter;
+            renderFilters();
+            renderMenu();
+        }));
+    }
+    renderFilters();
+
+    const menuGrid = document.getElementById("menuGrid");
+
+    function renderMenu() {
+        const list = activeFilter === "all" ? DISHES : DISHES.filter(d => d.tag === activeFilter);
+        menuGrid.innerHTML = list.map((d, i) => `
+            <article data-aos="fade-up" data-aos-delay="${(i % 3) * 80}" class="lift bg-cream rounded-2xl sm:rounded-3xl overflow-hidden border border-cocoa/5 shadow-sm">
+                <div class="relative aspect-[4/3] overflow-hidden dish-image">
+                    <img src="${d.img}" 
+                         alt="${d.name}" 
+                         class="w-full h-full object-cover transition duration-700 hover:scale-105" 
+                         loading="lazy"
+                         onerror="if(this.src !== '${d.fallback}') this.src='${d.fallback}';">
+                    ${d.badge ? `<span class="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 bg-cream/95 text-ember text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">${d.badge}</span>` : ""}
+                    <div class="absolute top-2.5 sm:top-3 right-2.5 sm:right-3 bg-cocoa/85 text-cream text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full backdrop-blur">${fmtMoney(d.price)}</div>
+                </div>
+                <div class="p-4 sm:p-5">
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-ember">${d.name}</h3>
+                    <p class="text-xs sm:text-sm text-cocoa/65 mt-1 sm:mt-1.5 leading-relaxed">${d.desc}</p>
+                    <div class="mt-3 sm:mt-4 flex items-center justify-between">
+                        <div class="flex items-center gap-1 text-[10px] sm:text-xs text-cocoa/60"><i data-lucide="clock" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i> 30–45 min</div>
+                        <button data-add="${d.id}" class="add-btn shine inline-flex items-center gap-1.5 sm:gap-2 bg-terracotta text-cream font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full hover:bg-ember transition text-xs sm:text-sm">
+                            <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i> Order
+                        </button>
+                    </div>
+                </div>
+            </article>`).join("");
+        lucide.createIcons();
+        menuGrid.querySelectorAll(".add-btn").forEach(b => b.addEventListener("click", () => addToCart(b.dataset
+            .add)));
+    }
+    renderMenu();
+
+    const tTrack = document.getElementById("testimonialTrack");
+
+    function renderTestimonials() {
+        const cards = (arr) => arr.map(t => `
+            <div class="testimonial-card w-[260px] sm:w-[320px] shrink-0 bg-cream rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-cocoa/5 shadow-sm">
+                <div class="flex items-center gap-0.5 sm:gap-1 text-saffron mb-2 sm:mb-3">${'<i data-lucide="star" class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current"></i>'.repeat(5)}</div>
+                <p class="font-display italic text-base sm:text-lg text-cocoa leading-snug">"${t.quote}"</p>
+                <div class="mt-3 sm:mt-4 flex items-center gap-2.5 sm:gap-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-terracotta to-saffron grid place-items-center text-cream font-bold text-sm">${t.name[0]}</div>
+                    <div class="text-xs sm:text-sm"><div class="font-semibold text-cocoa">${t.name}</div><div class="text-cocoa/55 text-[10px] sm:text-xs">${t.city}</div></div>
+                </div>
+            </div>`).join("");
+        tTrack.innerHTML =
+            `<div class="flex gap-4 sm:gap-5 pr-4 sm:pr-5">${cards(TESTIMONIALS)}</div><div class="flex gap-4 sm:gap-5 pr-4 sm:pr-5">${cards(TESTIMONIALS)}</div>`;
+        lucide.createIcons();
+    }
+    renderTestimonials();
+
+    const cart = new Map();
+    const cartBtn = document.getElementById("cartBtn");
+    const cartBadge = document.getElementById("cartBadge");
+    const cartPill = document.getElementById("cartPill");
+    const cartPillCount = document.getElementById("cartPillCount");
+    const cartPillTotal = document.getElementById("cartPillTotal");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    function totalCount() { return [...cart.values()].reduce((a, b) => a + b, 0); }
+
+    function totalPrice() { let t = 0;
+        for (const [id, qty] of cart) { t += (DISHES.find(d => d.id === id)?.price || 0) * qty; } return t; }
+
+    function updateCartUI() {
+        const count = totalCount(),
+            price = totalPrice();
+        if (count > 0) {
+            cartBadge.textContent = count;
+            cartBadge.classList.remove("hidden");
+            cartBadge.classList.add("pop");
+            setTimeout(() => cartBadge.classList.remove("pop"), 450);
+            cartPill.classList.remove("hidden");
+            cartPillCount.textContent = count;
+            cartPillTotal.textContent = fmtMoney(price);
+        } else { cartBadge.classList.add("hidden");
+            cartPill.classList.add("hidden"); }
+        if (cart.size === 0) {
+            cartItems.innerHTML =
+                `<div class="text-center py-8 sm:py-12"><div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-cocoa/5 grid place-items-center"><i data-lucide="utensils" class="w-6 h-6 sm:w-7 sm:h-7 text-cocoa/40"></i></div><p class="mt-3 sm:mt-4 text-cocoa/60 text-sm sm:text-base">Your cart is empty</p><p class="text-xs sm:text-sm text-cocoa/45">Pick a dish from the menu to get started.</p></div>`;
+            checkoutBtn.disabled = true;
+        } else {
+            cartItems.innerHTML = [...cart.entries()].map(([id, qty]) => {
+                const d = DISHES.find(x => x.id === id);
+                return `<div class="flex gap-2.5 sm:gap-3 items-center bg-ivory border border-cocoa/5 rounded-xl sm:rounded-2xl p-2.5 sm:p-3">
+                    <img src="${d.img}" alt="${d.name}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover" loading="lazy" onerror="if(this.src !== '${d.fallback}') this.src='${d.fallback}';">
+                    <div class="flex-1 min-w-0"><div class="font-semibold text-cocoa truncate text-sm sm:text-base">${d.name}</div><div class="text-xs sm:text-sm text-terracotta font-bold mt-0.5">${fmtMoney(d.price)}</div></div>
+                    <div class="flex items-center gap-1.5 sm:gap-2 bg-cream rounded-full px-1.5 sm:px-2 py-0.5 sm:py-1 border border-cocoa/10">
+                        <button data-dec="${id}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full grid place-items-center hover:bg-cocoa/5"><i data-lucide="minus" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i></button>
+                        <span class="w-4 sm:w-5 text-center text-xs sm:text-sm font-semibold">${qty}</span>
+                        <button data-inc="${id}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full grid place-items-center hover:bg-cocoa/5"><i data-lucide="plus" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i></button>
+                    </div></div>`;
+            }).join("");
+            checkoutBtn.disabled = false;
+        }
+        cartTotal.textContent = fmtMoney(price);
+        lucide.createIcons();
+        cartItems.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => { cart.set(b.dataset
+                .inc, (cart.get(b.dataset.inc) || 0) + 1);
+            updateCartUI(); }));
+        cartItems.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => { const id = b.dataset
+                .dec,
+                q = cart.get(id) - 1; if (q <= 0) cart.delete(id);
+            else cart.set(id, q);
+            updateCartUI(); }));
+    }
+
+    function addToCart(id) { cart.set(id, (cart.get(id) || 0) + 1);
+        updateCartUI();
+        showToast(`${DISHES.find(d => d.id === id).name} added to cart`); }
+
+    function openCart() { cartDrawer.classList.add("open");
+        cartBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden"; }
+
+    function closeCart() { cartDrawer.classList.remove("open");
+        cartBackdrop.classList.remove("open");
+        document.body.style.overflow = ""; }
+    cartBtn.addEventListener("click", openCart);
+    document.getElementById("cartPillBtn").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+
+    checkoutBtn.addEventListener("click", () => {
+        if (cart.size === 0) return;
+        const lines = [...cart.entries()].map(([id, qty]) => { const d = DISHES.find(x => x.id === id); return `• ${qty}x ${d.name} — ${fmtMoney(d.price * qty)}`; });
+        const message = `Hello Chef Tony! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${fmtMoney(totalPrice())}\n\nDelivery address: `;
+        window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cName").value.trim();
+        const msg = document.getElementById("cMsg").value.trim();
+        window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(`Hi Chef Tony, my name is ${name}.\n\n${msg}`)}`, "_blank");
+    });
+
+    let toastTimer;
+
+    function showToast(text) {
+        const t = document.getElementById("toast");
+        t.textContent = text;
+        t.classList.remove("opacity-0", "translate-y-2");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 1800);
+    }
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    AOS.init({ once: true, offset: 60, duration: 800, easing: "ease-out-cubic" });
+    lucide.createIcons();
+    updateCartUI();
+</script>
+</body>
+</html>
